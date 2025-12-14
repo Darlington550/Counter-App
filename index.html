@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stopwatch</title>
+<style>
+body {
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    margin-top: 150px;
+}
+h1 {
+    font-size: 40px;
+}
+#time {
+    font-size: 35px;
+    margin: 20px;
+}
+button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h1>Stopwatch</h1>
+<div id="time">
+<span id="seconds">00</span> :
+<span id="milliseconds">00</span>
+</div>
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+let seconds = 0;
+let milliseconds = 0;
+let timer;
+
+function start() {
+    clearInterval(timer);
+    timer = setInterval(run, 10);
+}
+
+function stop() {
+    clearInterval(timer);
+}
+
+function reset() {
+    clearInterval(timer);
+    seconds = 0;
+    milliseconds = 0;
+    document.getElementById("seconds").innerHTML = "00";
+    document.getElementById("milliseconds").innerHTML = "00";
+}
+
+function run() {
+    milliseconds++;
+    if (milliseconds == 100) {
+        seconds++;
+        milliseconds = 0;
+    }
+    // Update display
+    document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+    document.getElementById("milliseconds").innerHTML = milliseconds < 10 ? "0" + milliseconds : milliseconds;
+}
+</script>
+</body>
+</html>
+
+</body>
+</html>
